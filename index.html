@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FormFlow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== PUBLIC FORM (what visitors see) ===================== -->
+  <main class="player" id="player" hidden>
+    <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <nav class="player-nav" id="playerNav" hidden>
+      <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous question">&#8593;</button>
+      <button type="button" class="nav-btn" id="nextBtn" aria-label="Next question">&#8595;</button>
+    </nav>
+    <div class="made-with">Made with FormFlow</div>
+  </main>
+
+  <!-- ===================== ADMIN (the form owner) ===================== -->
+  <div class="admin" id="admin" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">F</span> FormFlow</div>
+      <nav class="tabs" id="adminTabs" hidden>
+        <button type="button" class="tab active" data-tab="build">Build</button>
+        <button type="button" class="tab" data-tab="responses">Responses <span class="badge" id="responseBadge"></span></button>
+        <button type="button" class="tab" data-tab="share">Share</button>
+      </nav>
+      <div class="top-actions" id="topActions" hidden>
+        <span class="save-state" id="saveState"></span>
+        <button type="button" class="btn" id="previewBtn">Preview</button>
+        <button type="button" class="btn primary" id="saveBtn">Save</button>
+      </div>
+    </header>
+
+    <!-- login -->
+    <section class="login" id="loginView">
+      <form class="login-card" id="loginForm">
+        <h1>Form admin</h1>
+        <p>Enter your admin password to build your form and see responses.</p>
+        <input type="password" id="adminPassword" placeholder="Admin password" autocomplete="current-password" required>
+        <button type="submit" class="btn primary wide" id="loginBtn">Log in</button>
+        <p class="error" id="loginError" hidden></p>
+      </form>
+    </section>
+
+    <!-- build -->
+    <section class="view" id="buildView" hidden>
+      <div class="build-grid">
+        <div class="panel form-meta">
+          <label>Form title<input type="text" id="formTitle" maxlength="200"></label>
+          <label>Welcome message<textarea id="formDescription" rows="2" maxlength="1000" placeholder="Shown before the first question"></textarea></label>
+          <label>Thank-you message<textarea id="formThanks" rows="2" maxlength="500"></textarea></label>
+        </div>
+        <div class="questions" id="questionList"></div>
+        <div class="add-row">
+          <span>Add a question:</span>
+          <div class="type-buttons" id="typeButtons"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- responses -->
+    <section class="view" id="responsesView" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="responsesTitle">Responses</h2>
+          <div class="actions">
+            <button type="button" class="btn" id="refreshBtn">Refresh</button>
+            <button type="button" class="btn" id="csvBtn">Download CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="tableWrap"><table class="table" id="responsesTable"></table></div>
+        <p class="empty" id="responsesEmpty" hidden>No responses yet. Share your form link to start collecting answers.</p>
+      </div>
+    </section>
+
+    <!-- share -->
+    <section class="view" id="shareView" hidden>
+      <div class="panel share">
+        <h2>Share your form</h2>
+        <label class="switch"><input type="checkbox" id="publishedToggle"><span>Form is open for responses</span></label>
+        <p class="hint" id="publishHint"></p>
+        <div class="link-row">
+          <input type="text" id="shareLink" readonly aria-label="Form link">
+          <button type="button" class="btn primary" id="copyLink">Copy link</button>
+        </div>
+        <p class="hint">Anyone with this link can fill in the form. Your admin page is at the same address with <b>#admin</b> on the end.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- in-page confirm dialog -->
+  <div class="modal-backdrop" id="dialog" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogText"></p>
+      <div class="modal-actions" id="dialogActions"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
